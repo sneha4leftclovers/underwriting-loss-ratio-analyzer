@@ -491,7 +491,7 @@ def main() -> None:
 
         # Action 1
         with st.container(border=True):
-            st.markdown("### 1. Re-price & Tighten Underwriting on the Top 3 Loss-Making Segments")
+            st.markdown("### 1. Take a Balanced Action Package on the Top 3 Loss-Making Segments")
             st.markdown(
                 f"Together, the 3 worst segments hold **{top3['policy_count'].sum():,} policies** "
                 f"({fmt_inr(top3_prem)} earned premium) but incurred **{fmt_inr(top3_inc)}** in claims — "
@@ -501,7 +501,7 @@ def main() -> None:
                 "industry", "region", "policy_count", "earned_premium_inr",
                 "incurred_claims_inr", "underwriting_margin_inr", "loss_ratio_pct",
             ]].copy()
-            t3_disp["Required Uplift (70% LR)"] = t3_disp["loss_ratio_pct"].map(
+            t3_disp["Theoretical Uplift (70% LR)"] = t3_disp["loss_ratio_pct"].map(
                 lambda lr: f"+{((lr / target_lr) - 1) * 100:.0f}%"
             )
             t3_disp["earned_premium_inr"] = t3_disp["earned_premium_inr"].map(fmt_inr)
@@ -509,12 +509,21 @@ def main() -> None:
             t3_disp["underwriting_margin_inr"] = t3_disp["underwriting_margin_inr"].map(fmt_inr)
             t3_disp.columns = [
                 "Industry", "Region", "Policies", "Earned Prem.", "Incurred Claims",
-                "Margin", "Loss Ratio (%)", "Indicated Uplift",
+                "Margin", "Loss Ratio (%)", "Theoretical Uplift (70% LR)",
             ]
             st.dataframe(t3_disp, hide_index=True, use_container_width=True)
             st.caption(
-                f"To bring these 3 segments combined to a {target_lr:.0f}% target loss ratio requires either "
-                f"an average **+{uplift_pct_top3:.0f}%** rate increase or stricter risk selection / higher deductibles."
+                f"Purely mathematically, reaching a {target_lr:.0f}% target loss ratio by price alone implies a "
+                f"**theoretical +{uplift_pct_top3:.0f}% combined premium uplift**. Because a one-time hike of that size "
+                f"is rarely marketable, pair it with risk controls below."
+            )
+            st.markdown(
+                "**Recommended mix for extreme segments:**\n"
+                "- **Phased price increases:** apply staged rate adjustments over 2–3 renewal cycles rather than one shock hike.\n"
+                "- **Tighter underwriting:** require safety audits, loss-history review, and senior underwriter approval on new/renewal quotes.\n"
+                "- **Higher deductibles:** increase policy deductibles to reduce small, frequent claims and improve risk sharing.\n"
+                "- **Sum insured limits:** cap maximum payout exposure (or add sub-limits) for high-severity risks.\n"
+                "- **Exposure review:** trim concentration in the worst industry × region pockets and non-renew persistently unprofitable accounts."
             )
 
         # Action 2
