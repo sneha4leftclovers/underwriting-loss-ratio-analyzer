@@ -1,0 +1,155 @@
+[
+  {
+    "dataset": "policies",
+    "step": "deduplicate",
+    "action": "drop",
+    "rows_before": 10120,
+    "rows_after": 10000,
+    "rows_affected": 120,
+    "reason": "Duplicate policy_id records kept first occurrence only"
+  },
+  {
+    "dataset": "policies",
+    "step": "standardize_region",
+    "action": "transform",
+    "rows_before": 10000,
+    "rows_after": 10000,
+    "rows_affected": 179,
+    "reason": "Trimmed whitespace, fixed casing and typos (e.g. 'Noth' -> 'North') to 6 canonical regions"
+  },
+  {
+    "dataset": "policies",
+    "step": "standardize_industry",
+    "action": "transform",
+    "rows_before": 10000,
+    "rows_after": 10000,
+    "rows_affected": 160,
+    "reason": "Trimmed whitespace, fixed casing and variants (e.g. 'Constructn', 'MANUFAC.') to 6 canonical industries"
+  },
+  {
+    "dataset": "policies",
+    "step": "drop_missing_or_invalid_region_industry",
+    "action": "drop",
+    "rows_before": 10000,
+    "rows_after": 9965,
+    "rows_affected": 35,
+    "reason": "Dropped policies with null or unrecognized region/industry (not in canonical 6x6 sets)"
+  },
+  {
+    "dataset": "policies",
+    "step": "drop_null_broker",
+    "action": "drop",
+    "rows_before": 9965,
+    "rows_after": 9940,
+    "rows_affected": 25,
+    "reason": "Dropped policies with missing broker to avoid misattributing broker performance"
+  },
+  {
+    "dataset": "policies",
+    "step": "drop_bad_policy_dates",
+    "action": "drop",
+    "rows_before": 9940,
+    "rows_after": 9900,
+    "rows_affected": 40,
+    "reason": "Dropped policies with missing dates or end_date <= start_date (unfixable term)"
+  },
+  {
+    "dataset": "policies",
+    "step": "drop_invalid_sum_insured",
+    "action": "drop",
+    "rows_before": 9900,
+    "rows_after": 9880,
+    "rows_affected": 20,
+    "reason": "Dropped policies with null or non-positive sum_insured (never invented)"
+  },
+  {
+    "dataset": "policies",
+    "step": "drop_invalid_premium",
+    "action": "drop",
+    "rows_before": 9880,
+    "rows_after": 9852,
+    "rows_affected": 28,
+    "reason": "Dropped policies with null or non-positive premium (cannot compute loss ratio)"
+  },
+  {
+    "dataset": "claims",
+    "step": "deduplicate",
+    "action": "drop",
+    "rows_before": 2618,
+    "rows_after": 2573,
+    "rows_affected": 45,
+    "reason": "Duplicate claim_id records kept first occurrence only"
+  },
+  {
+    "dataset": "claims",
+    "step": "standardize_status",
+    "action": "transform",
+    "rows_before": 2573,
+    "rows_after": 2573,
+    "rows_affected": 84,
+    "reason": "Trimmed whitespace, fixed casing and variants (e.g. 'Reject' -> 'Rejected') to 3 canonical statuses"
+  },
+  {
+    "dataset": "claims",
+    "step": "drop_invalid_status",
+    "action": "drop",
+    "rows_before": 2573,
+    "rows_after": 2573,
+    "rows_affected": 0,
+    "reason": "Dropped claims with null or unrecognized status (not Paid/Open/Rejected)"
+  },
+  {
+    "dataset": "claims",
+    "step": "drop_invalid_amount",
+    "action": "drop",
+    "rows_before": 2573,
+    "rows_after": 2546,
+    "rows_affected": 27,
+    "reason": "Dropped claims with null or non-positive amount (claim amounts are never invented)"
+  },
+  {
+    "dataset": "claims",
+    "step": "flag_missing_cause",
+    "action": "flag",
+    "rows_before": 2546,
+    "rows_after": 2546,
+    "rows_affected": 27,
+    "reason": "Replaced missing cause with 'Unknown' to preserve valid claim amounts"
+  },
+  {
+    "dataset": "claims",
+    "step": "drop_orphan_claims",
+    "action": "drop",
+    "rows_before": 2546,
+    "rows_after": 2505,
+    "rows_affected": 41,
+    "reason": "Dropped claims with no matching cleaned policy_id (orphan claims)"
+  },
+  {
+    "dataset": "claims",
+    "step": "drop_bad_claim_dates",
+    "action": "drop",
+    "rows_before": 2505,
+    "rows_after": 2471,
+    "rows_affected": 34,
+    "reason": "Dropped claims with missing claim_date or claim_date outside policy coverage window"
+  },
+  {
+    "dataset": "claims",
+    "step": "drop_bad_report_dates",
+    "action": "drop",
+    "rows_before": 2471,
+    "rows_after": 2432,
+    "rows_affected": 39,
+    "reason": "Dropped claims where report_date precedes claim_date (impossible reporting timeline)"
+  },
+  {
+    "dataset": "claims",
+    "step": "flag_missing_report_date",
+    "action": "flag",
+    "rows_before": 2432,
+    "rows_after": 2432,
+    "rows_affected": 21,
+    "reason": "Kept claims with null report_date (does not invalidate incurred amount or claim_date)"
+  }
+]

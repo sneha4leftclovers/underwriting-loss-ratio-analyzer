@@ -1,0 +1,18 @@
+dataset,step,action,rows_before,rows_after,rows_affected,reason
+policies,deduplicate,drop,10120,10000,120,Duplicate policy_id records kept first occurrence only
+policies,standardize_region,transform,10000,10000,179,"Trimmed whitespace, fixed casing and typos (e.g. 'Noth' -> 'North') to 6 canonical regions"
+policies,standardize_industry,transform,10000,10000,160,"Trimmed whitespace, fixed casing and variants (e.g. 'Constructn', 'MANUFAC.') to 6 canonical industries"
+policies,drop_missing_or_invalid_region_industry,drop,10000,9965,35,Dropped policies with null or unrecognized region/industry (not in canonical 6x6 sets)
+policies,drop_null_broker,drop,9965,9940,25,Dropped policies with missing broker to avoid misattributing broker performance
+policies,drop_bad_policy_dates,drop,9940,9900,40,Dropped policies with missing dates or end_date <= start_date (unfixable term)
+policies,drop_invalid_sum_insured,drop,9900,9880,20,Dropped policies with null or non-positive sum_insured (never invented)
+policies,drop_invalid_premium,drop,9880,9852,28,Dropped policies with null or non-positive premium (cannot compute loss ratio)
+claims,deduplicate,drop,2618,2573,45,Duplicate claim_id records kept first occurrence only
+claims,standardize_status,transform,2573,2573,84,"Trimmed whitespace, fixed casing and variants (e.g. 'Reject' -> 'Rejected') to 3 canonical statuses"
+claims,drop_invalid_status,drop,2573,2573,0,Dropped claims with null or unrecognized status (not Paid/Open/Rejected)
+claims,drop_invalid_amount,drop,2573,2546,27,Dropped claims with null or non-positive amount (claim amounts are never invented)
+claims,flag_missing_cause,flag,2546,2546,27,Replaced missing cause with 'Unknown' to preserve valid claim amounts
+claims,drop_orphan_claims,drop,2546,2505,41,Dropped claims with no matching cleaned policy_id (orphan claims)
+claims,drop_bad_claim_dates,drop,2505,2471,34,Dropped claims with missing claim_date or claim_date outside policy coverage window
+claims,drop_bad_report_dates,drop,2471,2432,39,Dropped claims where report_date precedes claim_date (impossible reporting timeline)
+claims,flag_missing_report_date,flag,2432,2432,21,Kept claims with null report_date (does not invalidate incurred amount or claim_date)
