@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Raw generated data (optional to keep untracked, clean + db + model are committed for Streamlit Cloud)
+data/raw/
+
+# OS
+.DS_Store
+Thumbs.db
