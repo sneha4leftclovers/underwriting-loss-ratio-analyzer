@@ -1,3 +1,5 @@
+# Live app: https://underwriting-loss-ratio-analyzer-zsmrojy4fzge6ogkqpubpu.streamlit.app/
+
 # Underwriting Loss Ratio Analyzer
 
 A simple, end-to-end casualty insurance analytics web app that helps underwriters spot loss-making segments, estimate claim risk for new policies, and act on data-backed pricing recommendations. All monetary values are in **INR (₹)**.
