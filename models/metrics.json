@@ -1,0 +1,277 @@
+{
+  "split": {
+    "train_years": [
+      2021,
+      2022,
+      2023
+    ],
+    "test_year": 2024,
+    "train_rows": 7148,
+    "test_rows": 2704,
+    "train_pos_rate": 0.1754,
+    "test_pos_rate": 0.2419
+  },
+  "features": [
+    "industry",
+    "region",
+    "broker",
+    "product",
+    "sum_insured",
+    "premium",
+    "start_month",
+    "policy_days"
+  ],
+  "models": {
+    "baseline_prior": {
+      "roc_auc": 0.5,
+      "pr_auc": 0.2419,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "brier_score": 0.1878,
+      "mean_pred_prob": 0.1754,
+      "actual_pos_rate": 0.2419,
+      "prob_inflation_pts": -6.64
+    },
+    "logistic_regression_balanced_raw": {
+      "roc_auc": 0.6216,
+      "pr_auc": 0.339,
+      "precision": 0.3058,
+      "recall": 0.6498,
+      "f1": 0.4159,
+      "brier_score": 0.2369,
+      "mean_pred_prob": 0.4783,
+      "actual_pos_rate": 0.2419,
+      "prob_inflation_pts": 23.65
+    },
+    "random_forest_balanced_raw": {
+      "roc_auc": 0.6308,
+      "pr_auc": 0.3628,
+      "precision": 0.3077,
+      "recall": 0.6483,
+      "f1": 0.4173,
+      "brier_score": 0.2313,
+      "mean_pred_prob": 0.4734,
+      "actual_pos_rate": 0.2419,
+      "prob_inflation_pts": 23.16
+    }
+  },
+  "winner": {
+    "name": "random_forest",
+    "raw_metrics": {
+      "roc_auc": 0.6308,
+      "pr_auc": 0.3628,
+      "precision": 0.3077,
+      "recall": 0.6483,
+      "f1": 0.4173,
+      "brier_score": 0.2313,
+      "mean_pred_prob": 0.4734,
+      "actual_pos_rate": 0.2419,
+      "prob_inflation_pts": 23.16
+    },
+    "calibrated_metrics": {
+      "roc_auc": 0.6319,
+      "pr_auc": 0.3629,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "brier_score": 0.1806,
+      "mean_pred_prob": 0.1761,
+      "actual_pos_rate": 0.2419,
+      "prob_inflation_pts": -6.58
+    },
+    "calibration_note": "Balanced class weighting inflates mean predicted probability relative to the observed 2024 claim rate. Platt scaling (sigmoid calibration) reduces this inflation and improves Brier score, though because 2024 has a higher claim rate than 2021-2023 (rising yearly trend), the calibrated model still under-predicts the 2024 average rate slightly."
+  },
+  "calibration_curve": {
+    "raw_mean_pred": [
+      0.2748,
+      0.3645,
+      0.4185,
+      0.4655,
+      0.5215,
+      0.544,
+      0.5665,
+      0.6322
+    ],
+    "raw_frac_pos": [
+      0.1479,
+      0.145,
+      0.2041,
+      0.2101,
+      0.2367,
+      0.2367,
+      0.3107,
+      0.4438
+    ],
+    "cal_mean_pred": [
+      0.0738,
+      0.109,
+      0.1355,
+      0.1614,
+      0.1967,
+      0.2141,
+      0.2313,
+      0.2866
+    ],
+    "cal_frac_pos": [
+      0.142,
+      0.1538,
+      0.2071,
+      0.1834,
+      0.2722,
+      0.2278,
+      0.3018,
+      0.4467
+    ]
+  },
+  "feature_importance": {
+    "logistic_regression": [
+      {
+        "feature": "industry_IT & Services",
+        "importance": 0.8946,
+        "direction": "lower_risk",
+        "raw_value": -0.8946
+      },
+      {
+        "feature": "industry_Construction",
+        "importance": 0.6355,
+        "direction": "higher_risk",
+        "raw_value": 0.6355
+      },
+      {
+        "feature": "industry_Logistics & Transport",
+        "importance": 0.4739,
+        "direction": "higher_risk",
+        "raw_value": 0.4739
+      },
+      {
+        "feature": "region_Northeast",
+        "importance": 0.4215,
+        "direction": "lower_risk",
+        "raw_value": -0.4215
+      },
+      {
+        "feature": "industry_Retail & Hospitality",
+        "importance": 0.3173,
+        "direction": "lower_risk",
+        "raw_value": -0.3173
+      },
+      {
+        "feature": "industry_Healthcare",
+        "importance": 0.2904,
+        "direction": "lower_risk",
+        "raw_value": -0.2904
+      },
+      {
+        "feature": "industry_Manufacturing",
+        "importance": 0.2828,
+        "direction": "higher_risk",
+        "raw_value": 0.2828
+      },
+      {
+        "feature": "region_West",
+        "importance": 0.2502,
+        "direction": "higher_risk",
+        "raw_value": 0.2502
+      },
+      {
+        "feature": "broker_Deccan Shield",
+        "importance": 0.2493,
+        "direction": "higher_risk",
+        "raw_value": 0.2493
+      },
+      {
+        "feature": "product_Product Liability",
+        "importance": 0.1315,
+        "direction": "lower_risk",
+        "raw_value": -0.1315
+      },
+      {
+        "feature": "broker_Apex Broking",
+        "importance": 0.1077,
+        "direction": "lower_risk",
+        "raw_value": -0.1077
+      },
+      {
+        "feature": "broker_Bharat Risk Advisors",
+        "importance": 0.1014,
+        "direction": "lower_risk",
+        "raw_value": -0.1014
+      }
+    ],
+    "random_forest": [
+      {
+        "feature": "industry_IT & Services",
+        "importance": 0.1988,
+        "direction": "importance",
+        "raw_value": 0.1988
+      },
+      {
+        "feature": "sum_insured",
+        "importance": 0.1268,
+        "direction": "importance",
+        "raw_value": 0.1268
+      },
+      {
+        "feature": "premium",
+        "importance": 0.12,
+        "direction": "importance",
+        "raw_value": 0.12
+      },
+      {
+        "feature": "industry_Construction",
+        "importance": 0.1002,
+        "direction": "importance",
+        "raw_value": 0.1002
+      },
+      {
+        "feature": "industry_Logistics & Transport",
+        "importance": 0.0656,
+        "direction": "importance",
+        "raw_value": 0.0656
+      },
+      {
+        "feature": "start_month",
+        "importance": 0.0576,
+        "direction": "importance",
+        "raw_value": 0.0576
+      },
+      {
+        "feature": "region_West",
+        "importance": 0.0416,
+        "direction": "importance",
+        "raw_value": 0.0416
+      },
+      {
+        "feature": "industry_Retail & Hospitality",
+        "importance": 0.0379,
+        "direction": "importance",
+        "raw_value": 0.0379
+      },
+      {
+        "feature": "industry_Healthcare",
+        "importance": 0.0356,
+        "direction": "importance",
+        "raw_value": 0.0356
+      },
+      {
+        "feature": "industry_Manufacturing",
+        "importance": 0.0335,
+        "direction": "importance",
+        "raw_value": 0.0335
+      },
+      {
+        "feature": "region_North",
+        "importance": 0.0241,
+        "direction": "importance",
+        "raw_value": 0.0241
+      },
+      {
+        "feature": "broker_Deccan Shield",
+        "importance": 0.0207,
+        "direction": "importance",
+        "raw_value": 0.0207
+      }
+    ]
+  }
+}
