@@ -1,0 +1,49 @@
+industry,cause,incurred_claims_count,total_incurred_inr,avg_severity_inr,max_severity_inr,severity_rank_in_industry
+Construction,Unknown,8,5949358.62,743669.83,1747244.29,1
+Construction,Workplace Accident,72,34185392.01,474797.11,5134168.84,2
+Manufacturing,Unknown,7,3292715.19,470387.88,1478723.12,1
+Construction,Third-Party Liability,78,35761848.09,458485.23,2582664.73,3
+Manufacturing,Property Damage,67,27878558.83,416097.89,3762158.28,2
+Construction,Property Damage,84,32622707.85,388365.57,3774344.37,4
+Construction,Fire & Allied,83,31779105.69,382880.79,2459615.32,5
+Construction,Bodily Injury,71,26441513.55,372415.68,3634619.77,6
+Healthcare,Unknown,2,738814.73,369407.36,485308.86,1
+Construction,Equipment Breakdown,81,29859051.69,368630.27,1283162.74,7
+Construction,Cargo Loss,95,34721760.57,365492.22,2929550.43,8
+Manufacturing,Third-Party Liability,70,25077827.17,358254.67,2066699.23,3
+Manufacturing,Bodily Injury,79,27732746.31,351047.42,1811381.44,4
+Manufacturing,Fire & Allied,74,24447379.55,330369.99,2815630.43,5
+Manufacturing,Cargo Loss,59,18593104.7,315137.37,2430472.45,6
+Manufacturing,Equipment Breakdown,86,26424232.15,307258.51,5031280.22,7
+Logistics & Transport,Property Damage,52,15459066.35,297289.74,2905534.63,1
+Healthcare,Cargo Loss,37,10902757.06,294669.11,1572754.72,2
+Manufacturing,Workplace Accident,73,21009951.98,287807.56,1326422.5,8
+Logistics & Transport,Workplace Accident,74,20025582.07,270615.97,1681364.64,2
+Healthcare,Equipment Breakdown,19,5002816.25,263306.12,2716485.31,3
+IT & Services,Bodily Injury,24,6250034.84,260418.12,1920476.65,1
+Logistics & Transport,Unknown,6,1519374.58,253229.1,694317.43,3
+Healthcare,Workplace Accident,23,5422916.52,235778.98,672308.5,4
+Logistics & Transport,Bodily Injury,74,17200795.25,232443.18,1288435.91,4
+Healthcare,Third-Party Liability,30,6715228.15,223840.94,1649516.1,5
+Logistics & Transport,Third-Party Liability,52,11265455.06,216643.37,799268.99,5
+Logistics & Transport,Fire & Allied,91,18868627.54,207347.56,1535503.36,6
+IT & Services,Unknown,1,203749.82,203749.82,203749.82,2
+IT & Services,Equipment Breakdown,25,5057232.52,202289.3,990529.22,3
+Healthcare,Bodily Injury,27,5267599.21,195096.27,1014387.52,6
+Healthcare,Property Damage,32,5877351.23,183667.23,587563.7,7
+Logistics & Transport,Cargo Loss,72,13147152.78,182599.34,886492.22,7
+Logistics & Transport,Equipment Breakdown,73,12441783.95,170435.4,844574.33,8
+IT & Services,Third-Party Liability,26,4417465.96,169902.54,1057126.66,4
+IT & Services,Fire & Allied,31,5045168.04,162747.36,821948.7,5
+Healthcare,Fire & Allied,28,4449618.15,158914.93,623925.88,8
+Retail & Hospitality,Workplace Accident,36,5365420.52,149039.46,824604.69,1
+Retail & Hospitality,Equipment Breakdown,41,5870323.1,143178.61,1509375.95,2
+Retail & Hospitality,Cargo Loss,38,5300389.75,139483.94,570846.45,3
+IT & Services,Workplace Accident,16,2175784.39,135986.52,392182.36,6
+IT & Services,Cargo Loss,23,3111671.62,135290.07,511275.71,7
+Retail & Hospitality,Fire & Allied,32,4292281.08,134133.78,573753.34,4
+Retail & Hospitality,Bodily Injury,34,4472383.21,131540.68,644014.53,5
+IT & Services,Property Damage,23,2402504.88,104456.73,330529.53,8
+Retail & Hospitality,Property Damage,42,4329942.19,103093.86,411754.06,6
+Retail & Hospitality,Third-Party Liability,30,2882153.24,96071.77,403034.33,7
+Retail & Hospitality,Unknown,2,180085.51,90042.76,156648.06,8

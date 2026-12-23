@@ -1,0 +1,7 @@
+industry,policy_count,earned_premium_inr,incurred_claims_count,incurred_claims_inr,loss_ratio_pct,share_of_claims_pct,loss_ratio_rank
+Construction,1578,191519861.69,572,231320738.07,120.78,37.22,1
+Logistics & Transport,1546,110880741.53,494,109927837.58,99.14,17.69,2
+Manufacturing,2161,230983111.36,515,174456515.88,75.53,28.07,3
+Healthcare,1184,95722269.54,198,44377101.3,46.36,7.14,4
+Retail & Hospitality,1645,77937744.74,255,32692978.6,41.95,5.26,5
+IT & Services,1738,102109246.62,169,28663612.07,28.07,4.61,6

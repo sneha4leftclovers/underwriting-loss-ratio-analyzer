@@ -1,0 +1,21 @@
+loss_rank,claim_id,policy_id,policy_year,industry,region,broker,product,cause,status,claim_date,incurred_amount_inr,policy_earned_premium_inr,cumulative_pct_of_losses
+1,CLM-000807,POL-003325,2023,Construction,West,Crest Insurance Brokers,Workers Compensation,Workplace Accident,Paid,2023-04-22,5134168.84,239741.54,0.83
+2,CLM-001399,POL-005743,2024,Manufacturing,East,Echelon Cover,Workers Compensation,Equipment Breakdown,Paid,2024-08-26,5031280.22,250791.85,1.64
+3,CLM-000674,POL-002766,2024,Construction,West,FirstLine Brokers,Workers Compensation,Property Damage,Paid,2025-04-03,3774344.37,184422.1,2.24
+4,CLM-000651,POL-002660,2022,Manufacturing,West,Deccan Shield,Workers Compensation,Property Damage,Paid,2023-01-24,3762158.28,198687.2,2.85
+5,CLM-001986,POL-007785,2022,Construction,West,Ganga Assurance Partners,Workers Compensation,Bodily Injury,Paid,2022-07-11,3634619.77,260691.56,3.43
+6,CLM-000676,POL-002769,2024,Construction,North,Apex Broking,Product Liability,Cargo Loss,Open,2025-03-26,2929550.43,177557.64,3.9
+7,CLM-001991,POL-007791,2023,Logistics & Transport,North,Crest Insurance Brokers,Product Liability,Property Damage,Paid,2023-10-24,2905534.63,118091.18,4.37
+8,CLM-000814,POL-003349,2024,Manufacturing,South,FirstLine Brokers,Product Liability,Fire & Allied,Paid,2025-06-08,2815630.43,104401.38,4.83
+9,CLM-002390,POL-009179,2024,Healthcare,Central,Apex Broking,Workers Compensation,Equipment Breakdown,Open,2024-05-10,2716485.31,252014.67,5.26
+10,CLM-001967,POL-007719,2024,Construction,West,FirstLine Brokers,Property & Casualty Package,Third-Party Liability,Paid,2024-12-07,2582664.73,219130.13,5.68
+11,CLM-001009,POL-004135,2023,Construction,West,Ganga Assurance Partners,Workers Compensation,Fire & Allied,Open,2023-10-01,2459615.32,252106.15,6.07
+12,CLM-000530,POL-002215,2024,Manufacturing,Central,Bharat Risk Advisors,Property & Casualty Package,Cargo Loss,Paid,2025-03-19,2430472.45,350839.66,6.47
+13,CLM-000830,POL-003417,2023,Construction,West,Apex Broking,Workers Compensation,Workplace Accident,Paid,2024-03-09,2376163.47,160570.69,6.85
+14,CLM-001039,POL-004285,2024,Construction,West,Deccan Shield,Workers Compensation,Workplace Accident,Open,2025-01-15,2242901.55,233044.56,7.21
+15,CLM-001806,POL-007155,2024,Construction,West,Crest Insurance Brokers,Property & Casualty Package,Fire & Allied,Paid,2024-08-04,2149671.56,176715.72,7.55
+16,CLM-002503,POL-009696,2022,Manufacturing,West,Crest Insurance Brokers,Property & Casualty Package,Third-Party Liability,Open,2023-04-12,2066699.23,211266.97,7.89
+17,CLM-000795,POL-003271,2024,Manufacturing,West,Echelon Cover,Product Liability,Cargo Loss,Paid,2024-11-06,2029372.16,201574.11,8.21
+18,CLM-001732,POL-006885,2024,Construction,Northeast,Bharat Risk Advisors,Property & Casualty Package,Third-Party Liability,Paid,2024-09-16,1960668.35,276935.56,8.53
+19,CLM-001336,POL-005490,2024,IT & Services,South,Apex Broking,Property & Casualty Package,Bodily Injury,Paid,2025-02-09,1920476.65,277592.0,8.84
+20,CLM-002530,POL-009801,2021,Construction,Central,Bharat Risk Advisors,Product Liability,Property Damage,Paid,2021-08-25,1886749.39,203442.46,9.14

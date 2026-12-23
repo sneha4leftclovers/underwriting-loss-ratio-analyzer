@@ -1,0 +1,37 @@
+industry,region,policy_count,policies_with_claim,incurred_claims_count,claims_per_100_policies,pct_policies_with_claim,frequency_rank
+Construction,West,447,194,260,58.17,43.4,1
+Logistics & Transport,North,370,146,189,51.08,39.46,2
+Construction,Northeast,82,24,28,34.15,29.27,3
+Construction,North,387,98,114,29.46,25.32,4
+Manufacturing,East,259,65,74,28.57,25.1,5
+Logistics & Transport,West,396,100,111,28.03,25.25,6
+Logistics & Transport,South,368,91,101,27.45,24.73,7
+Logistics & Transport,East,190,45,52,27.37,23.68,8
+Construction,South,363,86,99,27.27,23.69,9
+Manufacturing,Central,196,47,53,27.04,23.98,10
+Construction,East,177,44,47,26.55,24.86,11
+Manufacturing,South,514,109,129,25.1,21.21,12
+Healthcare,Central,109,24,26,23.85,22.02,13
+Manufacturing,North,500,101,114,22.8,20.2,14
+Manufacturing,West,579,116,132,22.8,20.03,15
+Healthcare,North,267,50,56,20.97,18.73,16
+Retail & Hospitality,South,360,63,73,20.28,17.5,17
+Construction,Central,122,23,24,19.67,18.85,18
+Retail & Hospitality,East,190,33,37,19.47,17.37,19
+Logistics & Transport,Northeast,81,12,15,18.52,14.81,20
+Logistics & Transport,Central,141,25,26,18.44,17.73,21
+Retail & Hospitality,Northeast,82,14,15,18.29,17.07,22
+Retail & Hospitality,West,438,64,72,16.44,14.61,23
+Healthcare,West,308,46,49,15.91,14.94,24
+Healthcare,Northeast,53,6,8,15.09,11.32,25
+Healthcare,South,282,38,42,14.89,13.48,26
+IT & Services,Central,157,17,19,12.1,10.83,27
+Manufacturing,Northeast,113,12,13,11.5,10.62,28
+Retail & Hospitality,North,423,42,44,10.4,9.93,29
+Healthcare,East,165,16,17,10.3,9.7,30
+IT & Services,North,435,40,44,10.11,9.2,31
+IT & Services,West,442,44,44,9.95,9.95,32
+IT & Services,South,429,38,40,9.32,8.86,33
+Retail & Hospitality,Central,152,14,14,9.21,9.21,34
+IT & Services,East,195,16,17,8.72,8.21,35
+IT & Services,Northeast,80,5,5,6.25,6.25,36
