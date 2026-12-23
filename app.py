@@ -183,7 +183,7 @@ def main() -> None:
         c2.metric("Earned Premium", fmt_inr(total_premium))
         c3.metric("Incurred Claims", fmt_inr(total_incurred))
         c4.metric("Loss Ratio", f"{loss_ratio:.1f}%", help="Incurred Claims / Earned Premium")
-        c5.metric("Frequency / 100", f"{frequency:.1f}", f"Avg severity {fmt_inr(avg_severity)}")
+        c5.metric("Frequency / 100", f"{frequency:.1f}", f"Avg severity {fmt_inr(avg_severity)}", delta_color="off")
 
         st.subheader("Yearly Loss Ratio Trend (by Policy Year)")
         fig_trend = go.Figure()
@@ -215,6 +215,7 @@ def main() -> None:
         fig_trend.update_layout(
             height=380,
             margin=dict(l=20, r=20, t=30, b=20),
+            xaxis=dict(title="Policy Year", type="category"),
             yaxis=dict(title="Loss Ratio (%)", rangemode="tozero"),
             yaxis2=dict(title="Earned Premium (₹ Cr)", overlaying="y", side="right", showgrid=False, rangemode="tozero"),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
@@ -305,12 +306,20 @@ def main() -> None:
             seg_agg["loss_ratio_pct"] = (seg_agg["incurred_claims"] / seg_agg["earned_premium"] * 100.0).round(1)
             pivot = seg_agg.pivot(index="industry", columns="region", values="loss_ratio_pct")
 
+            max_lr = max(120.0, float(pivot.max().max()))
+            breakeven_pos = min(0.95, 100.0 / max_lr)
+            hm_colorscale = [
+                [0.0, "#2E8B57"],
+                [breakeven_pos, "#F7E9A0"],
+                [1.0, "#D9534F"],
+            ]
             fig_hm = px.imshow(
                 pivot,
                 text_auto=".1f",
                 aspect="auto",
-                color_continuous_scale=["#2E8B57", "#F7E9A0", "#D9534F"],
-                color_continuous_midpoint=100,
+                zmin=0,
+                zmax=max_lr,
+                color_continuous_scale=hm_colorscale,
                 labels=dict(x="Region", y="Industry", color="Loss Ratio (%)"),
                 title="Loss Ratio (%) by Industry × Region (Red > 100% = Losing Money)",
             )
@@ -419,9 +428,10 @@ def main() -> None:
             m1, m2, m3 = st.columns(3)
             m1.metric("Estimated Claim Probability", f"{prob * 100:.1f}%")
             m2.metric(
-                "Risk Tier (vs. Portfolio Avg)",
+                "Risk Tier (vs. Training Avg)",
                 tier,
                 f"{ratio_to_avg:.2f}× training avg ({train_avg * 100:.1f}%)",
+                delta_color="off",
             )
 
             seg_match = segment_df[
@@ -434,6 +444,7 @@ def main() -> None:
                     f"Historical LR: {in_industry} × {in_region}",
                     f"{seg_lr:.1f}%",
                     f"{seg_n:,} past policies",
+                    delta_color="off",
                 )
 
             st.caption(
@@ -531,7 +542,7 @@ def main() -> None:
         best_brk = broker_df.iloc[-1]
         lr_gap = float(worst_brk["loss_ratio_pct"]) - float(best_brk["loss_ratio_pct"])
         with st.container(border=True):
-            st.markdown(f"### 2. Audit Pricing & Risk Mix for `{worst_brk['broker']}`")
+            st.markdown(f"### 2. Audit Pricing & Risk Mix for {worst_brk['broker']}")
             st.markdown(
                 f"**{worst_brk['broker']}** has the highest broker loss ratio at **{worst_brk['loss_ratio_pct']:.1f}%** "
                 f"across **{int(worst_brk['policy_count']):,} policies** ({fmt_inr(worst_brk['earned_premium_inr'])} earned premium, "
