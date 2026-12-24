@@ -4,7 +4,7 @@ This guide walks a beginner step-by-step through recreating the **Underwriting L
 
 > **Why `policies_summary.csv`?** It has **one row per policy (9,852 rows)** with incurred claims (`Paid + Open`; `Rejected` excluded) already summed per policy. That means you can slice by any year, product, industry, region, or broker **without ever double-counting earned premium**.
 >
-> **Status:** No Tableau or Power BI dashboard is published in this repo yet. Once you build yours, add the link and screenshot in the **Published Dashboards** section at the bottom.
+> **Status:** The **Tableau Public** dashboard is published below. No Power BI report has been added yet.
 
 ---
 
@@ -234,6 +234,6 @@ Use these exact numbers to confirm your formulas and visuals are correct (no dou
 
 ---
 
-## Published Dashboards (Add Yours Here)
-- **Tableau Public:** *(not yet added — paste your published link and screenshot here once built)*
-- **Power BI:** *(not yet added — paste your screenshot or share link here once built)*
+## Published Dashboards
+- **Tableau Public:** [Underwriting Loss Ratio Dashboard](https://public.tableau.com/views/UnderwritingLossRatioDashboard/Dashboard1)
+- **Power BI:** *(not yet built)*
